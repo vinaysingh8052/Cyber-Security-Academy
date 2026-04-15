@@ -1,0 +1,594 @@
+/* ===== CSS Variables ===== */
+:root {
+  /* Primary Colors */
+  --primary-50: #f0f9ff;
+  --primary-100: #e0f2fe;
+  --primary-200: #bae6fd;
+  --primary-500: #0ea5e9;
+  --primary-600: #0284c7;
+  --primary-700: #0369a1;
+  
+  /* Blue Colors */
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  
+  /* Neutral Colors */
+  --white: #ffffff;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-900: #0f172a;
+  
+  /* Alert Colors */
+  --success-bg: #f0fdf4;
+  --success-text: #166534;
+  --success-border: #bbf7d0;
+  --error-bg: #fef2f2;
+  --error-text: #991b1b;
+  --error-border: #fecaca;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+  --shadow-primary: 0 10px 40px -5px rgba(2, 132, 199, 0.3);
+  
+  /* Animations */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  --bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ===== Signup Container ===== */
+.signup-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: 5rem;
+  padding-bottom: 4rem;
+  background-color: var(--gray-50);
+}
+
+/* ===== Background Elements ===== */
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  height: 100%;
+  width: 100%;
+  background-color: var(--white);
+  background-image: 
+    linear-gradient(to right, var(--primary-50) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--primary-50) 1px, transparent 1px);
+  background-size: 6rem 4rem;
+  animation: gridPulse 4s ease-in-out infinite;
+}
+
+@keyframes gridPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.bg-blur {
+  position: absolute;
+  pointer-events: none;
+  filter: blur(120px);
+  animation: float 8s ease-in-out infinite;
+}
+
+.bg-blur-top {
+  top: 0;
+  right: 0;
+  width: 33.333%;
+  height: 100%;
+  background-color: rgba(224, 242, 254, 0.4);
+  animation-delay: 0s;
+}
+
+.bg-blur-bottom {
+  bottom: 0;
+  left: 0;
+  width: 25%;
+  height: 100%;
+  background-color: rgba(219, 234, 254, 0.4);
+  animation-delay: 2s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-30px) scale(1.05);
+  }
+}
+
+/* ===== Signup Card ===== */
+.signup-card {
+  max-width: 28rem;
+  width: 100%;
+  background-color: var(--white);
+  backdrop-filter: blur(24px);
+  padding: 4rem;
+  border-radius: 1rem;
+  border: 1px solid var(--slate-200);
+  box-shadow: var(--shadow-xl), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  position: relative;
+  z-index: 10;
+  margin: 1rem;
+  animation: slideUp 0.6s var(--bounce);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.signup-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-primary), 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Header ===== */
+.signup-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  animation: fadeIn 0.8s ease-out 0.2s backwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.signup-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--slate-900);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.025em;
+  background: linear-gradient(135deg, var(--slate-900) 0%, var(--primary-700) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.signup-subtitle {
+  color: var(--slate-600);
+  font-size: 0.875rem;
+}
+
+/* ===== Alerts ===== */
+.alert {
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  animation: slideDown 0.4s var(--bounce);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alert-success {
+  background-color: var(--success-bg);
+  color: var(--success-text);
+  border: 1px solid var(--success-border);
+}
+
+.alert-error {
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid var(--error-border);
+}
+
+/* ===== Google Button ===== */
+.google-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background-color: var(--white);
+  border: 2px solid var(--slate-200);
+  color: var(--slate-700);
+  font-weight: 700;
+  padding: 0.875rem 1rem;
+  border-radius: 0.75rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 0.8s ease-out 0.3s backwards;
+}
+
+.google-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--primary-50) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  transition: width var(--transition-slow), height var(--transition-slow);
+}
+
+.google-btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.google-btn:hover {
+  background-color: var(--gray-50);
+  border-color: var(--slate-300);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: var(--shadow-md);
+}
+
+.google-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.google-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  position: relative;
+  z-index: 1;
+  animation: spin 20s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.google-btn:hover .google-icon {
+  animation: bounce 0.6s ease;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.google-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Divider ===== */
+.divider {
+  position: relative;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  animation: fadeIn 0.8s ease-out 0.4s backwards;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--slate-200);
+  transition: background-color var(--transition-base);
+}
+
+.divider:hover .divider-line {
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    var(--primary-300) 50%, 
+    transparent 100%
+  );
+}
+
+.divider-text {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--slate-500);
+  background-color: var(--white);
+  padding: 0 0.5rem;
+  white-space: nowrap;
+}
+
+/* ===== Form ===== */
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  animation: fadeIn 0.8s ease-out 0.5s backwards;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--slate-700);
+  margin-bottom: 0.25rem;
+  transition: color var(--transition-fast);
+}
+
+.form-group:focus-within .form-label {
+  color: var(--primary-600);
+}
+
+.form-input {
+  width: 100%;
+  background-color: var(--gray-50);
+  border: 2px solid var(--slate-200);
+  border-radius: 0.5rem;
+  padding: 0.875rem 1rem;
+  color: var(--slate-900);
+  font-size: 1rem;
+  outline: none;
+  transition: all var(--transition-base);
+}
+
+.form-input::placeholder {
+  color: var(--slate-400);
+}
+
+.form-input:hover {
+  border-color: var(--slate-300);
+  background-color: var(--white);
+}
+
+.form-input:focus {
+  border-color: var(--primary-500);
+  background-color: var(--white);
+  box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.1);
+  transform: translateY(-2px);
+}
+
+.form-input:focus::placeholder {
+  opacity: 0.5;
+}
+
+/* ===== Password Wrapper ===== */
+.password-wrapper {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--slate-400);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.password-toggle:hover {
+  color: var(--primary-600);
+  background-color: var(--primary-50);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.password-toggle.active {
+  color: var(--primary-600);
+}
+
+.eye-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform var(--transition-base);
+}
+
+.password-toggle:hover .eye-icon {
+  transform: scale(1.1);
+}
+
+/* ===== Submit Button ===== */
+.submit-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary-600) 0%, var(--blue-600) 100%);
+  color: var(--white);
+  font-weight: 700;
+  padding: 0.875rem 1.5rem;
+  border-radius: 0.75rem;
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg), 0 0 20px rgba(2, 132, 199, 0.3);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.3) 50%, 
+    transparent 100%
+  );
+  transition: left var(--transition-slow);
+}
+
+.submit-btn:hover::before {
+  left: 100%;
+}
+
+.submit-btn:hover {
+  background: linear-gradient(135deg, var(--primary-500) 0%, var(--blue-500) 100%);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: var(--shadow-primary), 0 0 30px rgba(2, 132, 199, 0.4);
+}
+
+.submit-btn:active {
+  transform: translateY(-2px) scale(0.98);
+}
+
+.btn-arrow {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform var(--transition-base);
+}
+
+.submit-btn:hover .btn-arrow {
+  transform: translateX(5px);
+  animation: arrowBounce 0.6s ease infinite;
+}
+
+@keyframes arrowBounce {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+}
+
+/* ===== Footer ===== */
+.signup-footer {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--slate-600);
+  animation: fadeIn 0.8s ease-out 0.6s backwards;
+}
+
+.footer-link {
+  color: var(--primary-600);
+  font-weight: 700;
+  text-decoration: none;
+  position: relative;
+  transition: color var(--transition-base);
+}
+
+.footer-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-600), var(--blue-600));
+  transition: width var(--transition-base);
+}
+
+.footer-link:hover {
+  color: var(--primary-700);
+}
+
+.footer-link:hover::after {
+  width: 100%;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 640px) {
+  .signup-card {
+    padding: 1.5rem;
+    margin: 0.5rem;
+  }
+  
+  .signup-title {
+    font-size: 1.5rem;
+  }
+  
+  .form-input {
+    font-size: 0.875rem;
+    padding: 0.75rem;
+  }
+  
+  .submit-btn {
+    padding: 0.75rem 1.25rem;
+  }
+}
+
+/* ===== Loading State ===== */
+.submit-btn.loading {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.submit-btn.loading::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--white);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
